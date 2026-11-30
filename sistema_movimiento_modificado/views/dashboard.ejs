@@ -1,0 +1,86 @@
+<%- include('partials/header', {titulo: 'Dashboard'}) %>
+<%- include('partials/navbar') %>
+<main class="container my-5">
+    <h2 class="mb-4">Dashboard General <% if (locals.userRole === 'admin') { %><span class="badge bg-secondary">Vista de Administrador</span><% } else { %><span class="badge bg-success">Vista de Encargado</span><% } %></h2>
+    <div class="row mb-5">
+        <div class="col-md-3">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Total de Listas</h5>
+                    <p class="card-text display-4 fw-bold"><%= totalEncargados %></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-dark bg-danger-subtle mb-3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Total de Adherentes</h5>
+                    <p class="card-text display-4 fw-bold"><%= totalAdherentes %></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Votaron</h5>
+                    <p class="card-text display-4 fw-bold"><%= totalVotos != null ? totalVotos : 0 %></p>
+                </div>
+            </div>
+        </div>
+        <% if (locals.userRole === 'admin') { %>
+        <div class="col-md-3">
+            <div class="card text-dark bg-light mb-3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Total de Usuarios</h5>
+                    <p class="card-text display-4 fw-bold"><%= totalUsuarios %></p>
+                </div>
+            </div>
+        </div>
+        <% } %>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Listado de Encargados</h3>
+        <% if (locals.userRole === 'admin') { %><a href="/reportes/excel" class="btn btn-success me-2">Exportar a Excel</a><% } %> <% if (locals.userRole === 'admin') { %><a href="/encargados/nuevo" class="btn btn-danger">+ Añadir Nuevo Encargado</a><% } %>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-body p-0 table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">C.I.</th>
+                        <th>Nombre Completo</th>
+                        <% if (locals.userRole === 'admin') { %><th>Propietario</th><% } %>
+                        <th class="text-center">Adherentes</th>
+                        <th class="text-center text-success">Votaron</th>
+                        <th class="text-center text-danger">No Votaron</th>
+                        <th class="text-center">% Votación</th>
+                        <th class="text-end pe-4">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (encargados.length === 0) { %>
+                        <tr><td colspan="8" class="text-center text-muted py-4">No hay encargados registrados.</td></tr>
+                    <% } else { %>
+                        <% encargados.forEach(encargado => { %>
+                            <tr>
+                                <td class="ps-4"><%= encargado.ci %></td>
+                                <td><%= encargado.nombreCompleto %></td>
+                                <% if (locals.userRole === 'admin') { %><td><%= encargado.propietario %></td><% } %>
+                                <td class="text-center fw-bold"><%= encargado.totalAdherentes %></td>
+                                <td class="text-center text-success fw-bold"><%= encargado.votaron %></td>
+                                <td class="text-center text-danger fw-bold"><%= encargado.noVotaron %></td>
+                                <td class="text-center"><span class="badge bg-secondary"><%= encargado.porcentaje %>%</span></td>
+                                <td class="text-end pe-4">
+                                    <a href="/encargados/<%= encargado.id %>" class="btn btn-sm btn-outline-secondary">Ver Lista</a>
+                                    <a href="/encargados/<%= encargado.id %>/pdf" class="btn btn-sm btn-outline-danger" target="_blank">PDF</a>
+                                    <a href="/encargados/<%= encargado.id %>/jornada" class="btn btn-sm btn-success">Control Votos</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<%- include('partials/footer') %>

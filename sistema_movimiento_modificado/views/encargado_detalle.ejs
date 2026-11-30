@@ -1,0 +1,77 @@
+<%- include('partials/header', {titulo: 'Detalle de Encargado'}) %>
+<%- include('partials/navbar') %>
+<main class="container mt-5">
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h4>Lista a cargo de: <%= encargado.nombreCompleto %></h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <p><strong>C.I.:</strong> <%= encargado.ci %></p>
+                    <p><strong>Teléfono:</strong> <%= encargado.telefono %></p>
+                </div>
+                <div class="col-md-8">
+                    <p><strong>Distrito:</strong> <%= encargado.distrito %></p>
+                    <p><strong>Local:</strong> <%= encargado.localVotacionEncargado %> (Mesa: <%= encargado.mesaEncargado %>)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card shadow-sm mb-5">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Añadir Nuevo Adherente</h5>
+        </div>
+        <div class="card-body">
+            <form action="/encargados/<%= encargado.id %>/adherentes" method="POST">
+                <div class="row">
+                    <div class="col-md-4 mb-3"><label class="form-label">C.I.</label><input type="text" name="ci" class="form-control" required></div>
+                    <div class="col-md-8 mb-3"><label class="form-label">Apellidos y Nombres</label><input type="text" name="nombreCompleto" class="form-control" required></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5 mb-3"><label class="form-label">Distrito</label><input type="text" name="distrito" class="form-control"></div>
+                    <div class="col-md-7 mb-3"><label class="form-label">Local de Votación</label><input type="text" name="localVotacion" class="form-control"></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3"><label class="form-label">Teléfono</label><input type="text" name="telefono" class="form-control"></div>
+                    <div class="col-md-6 mb-3"><label class="form-label">Mesa N°</label><input type="number" name="mesa" class="form-control"></div>
+                </div>
+                <button type="submit" class="btn btn-success">Añadir Adherente</button>
+            </form>
+        </div>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Adherentes Registrados (<%= encargado.adherentes.length %>)</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">C.I.</th>
+                        <th>Nombre</th>
+                        <th>Local de Votación</th>
+                        <th>Mesa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (encargado.adherentes.length === 0) { %>
+                        <tr>
+                            <td colspan="4" class="text-center text-muted p-4">No hay adherentes.</td>
+                        </tr>
+                    <% } else { %>
+                        <% encargado.adherentes.forEach(adherente => { %>
+                            <tr>
+                                <td class="ps-4"><%= adherente.ci %></td>
+                                <td><%= adherente.nombreCompleto %></td>
+                                <td><%= adherente.localVotacion %></td>
+                                <td><%= adherente.mesa %></td>
+                            </tr>
+                        <% }) %>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<%- include('partials/footer') %>

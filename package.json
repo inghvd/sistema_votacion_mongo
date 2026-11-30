@@ -1,0 +1,21 @@
+{
+  "name": "sistema-votacion-mongo",
+  "version": "2.0.0",
+  "description": "Sistema de gestion de adherentes - MongoDB Atlas",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "migrar": "node migrar_datos.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "mongoose": "^8.9.5",
+    "pdfkit": "^0.17.1",
+    "sqlite3": "^5.1.7"
+  }
+}

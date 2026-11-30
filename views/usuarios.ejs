@@ -1,0 +1,28 @@
+<%- include('partials/header', {titulo: 'Gestion de Usuarios'}) %>
+<%- include('partials/navbar') %>
+<main class="container my-5">
+    <h2 class="mb-4">Gestión de Usuarios</h2>
+    <% if (typeof msg !== 'undefined' && msg) { %><div class="alert <%= String(msg).startsWith('ERROR') ? 'alert-danger' : 'alert-success' %>"><%= msg %></div><% } %>
+    <div class="card shadow-sm">
+        <div class="card-body p-0 table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light"><tr><th class="ps-4">Usuario</th><th>Rol</th><th class="text-end pe-4">Acciones</th></tr></thead>
+                <tbody>
+                    <% usuarios.forEach(u => { %>
+                        <tr>
+                            <td class="ps-4"><%= u.username %><% if (u.id === locals.userId) { %> <span class="badge bg-info">vos</span><% } %></td>
+                            <td><span class="badge <%= u.role === 'admin' ? 'bg-danger' : 'bg-secondary' %>"><%= u.role === 'admin' ? 'Administrador' : 'Encargado' %></span></td>
+                            <td class="text-end pe-4">
+                                <a href="/usuarios/<%= u.id %>/editar" class="btn btn-sm btn-outline-primary">Editar</a>
+                                <form method="POST" action="/usuarios/<%= u.id %>/eliminar" class="d-inline" onsubmit="return confirm('¿Eliminar el usuario <%= u.username %>?');">
+                                    <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<%- include('partials/footer') %>
